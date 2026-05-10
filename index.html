@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Андрей Соколов — Адвокат</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,700;0,900;1,400;1,700&family=DM+Sans:wght@300;400;500&family=DM+Mono&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+:root{
+  --navy:#0D1B2A;
+  --navy2:#1A2D42;
+  --gold:#9B8A5A;
+  --gold-l:#C4AE78;
+  --cream:#F7F4EE;
+  --white:#FFFFFF;
+  --gray:#8A8A82;
+  --gray-l:#C8C8C0;
+  --gray-d:#4A4A44;
+  --border:#E2DDD4;
+  --fd:'Playfair Display',serif;
+  --fb:'DM Sans',sans-serif;
+  --fm:'DM Mono',monospace;
+}
+html{scroll-behavior:smooth;}
+body{background:var(--white);color:var(--navy);font-family:var(--fb);font-weight:300;overflow-x:hidden;cursor:none;}
+#c{position:fixed;width:8px;height:8px;background:var(--navy);border-radius:50%;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);transition:background .2s;}
+#cr{position:fixed;width:30px;height:30px;border:1px solid var(--navy);border-radius:50%;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);opacity:.3;transition:all .14s;}
+body:hover #c{background:var(--gold);}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;background:var(--white);border-bottom:1px solid var(--border);padding:0 64px;height:72px;display:flex;justify-content:space-between;align-items:center;transition:all .3s;}
+nav.sc{box-shadow:0 2px 24px rgba(13,27,42,.06);}
+.nl{font-family:var(--fd);font-size:18px;font-weight:700;color:var(--navy);text-decoration:none;letter-spacing:.5px;}
+.nl span{color:var(--gold);}
+.nlinks{display:flex;gap:40px;list-style:none;}
+.nlinks a{font-family:var(--fb);font-size:12px;font-weight:400;letter-spacing:2px;text-transform:uppercase;color:var(--gray);text-decoration:none;transition:color .3s;}
+.nlinks a:hover{color:var(--navy);}
+.ncta{font-family:var(--fb);font-size:12px;font-weight:500;letter-spacing:2px;text-transform:uppercase;color:var(--white);background:var(--navy);padding:14px 28px;text-decoration:none;transition:background .3s;}
+.ncta:hover{background:var(--navy2);}
+
+/* HERO */
+.hero{margin-top:72px;display:grid;grid-template-columns:58% 42%;min-height:calc(100vh - 72px);}
+.hero-left{padding:80px 64px 80px;display:flex;flex-direction:column;justify-content:space-between;border-right:1px solid var(--border);}
+.hero-top{}
+.hero-tag{font-family:var(--fm);font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--gold);margin-bottom:48px;display:flex;align-items:center;gap:12px;opacity:0;animation:fd .6s .2s forwards;}
+.hero-tag::before{content:'';width:32px;height:1px;background:var(--gold);}
+.hero-h{font-family:var(--fd);font-size:clamp(52px,6.5vw,88px);font-weight:400;line-height:1.05;color:var(--navy);margin-bottom:40px;opacity:0;animation:fd .7s .4s forwards;}
+.hero-h em{font-style:italic;color:var(--gold);}
+.hero-desc{font-size:16px;line-height:1.85;color:var(--gray-d);max-width:480px;margin-bottom:56px;opacity:0;animation:fd .7s .6s forwards;}
+.hero-btns{display:flex;gap:20px;align-items:center;opacity:0;animation:fd .6s .8s forwards;}
+.btn-dark{font-family:var(--fb);font-size:12px;font-weight:500;letter-spacing:2px;text-transform:uppercase;color:var(--white);background:var(--navy);padding:18px 40px;text-decoration:none;transition:all .3s;}
+.btn-dark:hover{background:var(--navy2);transform:translateY(-1px);}
+.btn-ghost{font-family:var(--fb);font-size:12px;font-weight:400;letter-spacing:2px;text-transform:uppercase;color:var(--navy);border-bottom:1px solid var(--navy);padding-bottom:2px;text-decoration:none;transition:all .3s;}
+.btn-ghost:hover{color:var(--gold);border-color:var(--gold);}
+.hero-bottom{opacity:0;animation:fd .6s 1s forwards;}
+.hero-metrics{display:flex;gap:0;border-top:1px solid var(--border);}
+.hm-item{flex:1;padding:32px 0;border-right:1px solid var(--border);}
+.hm-item:last-child{border-right:none;padding-left:32px;}
+.hm-item:first-child{padding-right:32px;}
+.hm-item:nth-child(2){padding:32px;}
+.hm-num{font-family:var(--fd);font-size:40px;font-weight:700;color:var(--navy);line-height:1;margin-bottom:4px;}
+.hm-label{font-family:var(--fm);font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--gray);}
+.hero-right{position:relative;overflow:hidden;background:var(--cream);}
+.hero-right img{width:100%;height:100%;object-fit:cover;object-position:center top;filter:grayscale(15%) contrast(1.05);opacity:0;animation:fd .9s .3s forwards;}
+.hero-right-overlay{position:absolute;inset:0;background:linear-gradient(to bottom,transparent 60%,rgba(247,244,238,.4) 100%);}
+.hero-right-badge{position:absolute;bottom:40px;left:40px;background:var(--white);padding:20px 24px;border-left:3px solid var(--gold);}
+.badge-title{font-family:var(--fd);font-size:15px;font-weight:700;color:var(--navy);margin-bottom:4px;}
+.badge-sub{font-family:var(--fm);font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--gold);}
+
+/* SECTION COMMON */
+.sec-tag{font-family:var(--fm);font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--gold);display:flex;align-items:center;gap:12px;margin-bottom:16px;}
+.sec-tag::before{content:'';width:24px;height:1px;background:var(--gold);}
+.sec-h{font-family:var(--fd);font-size:clamp(36px,4.5vw,56px);font-weight:400;line-height:1.1;color:var(--navy);}
+.sec-h em{font-style:italic;color:var(--gold);}
+
+/* PRACTICE AREAS — big numbered list */
+.practice{padding:120px 64px;background:var(--white);}
+.prac-head{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:end;margin-bottom:80px;}
+.prac-note{font-size:14px;line-height:1.9;color:var(--gray-d);align-self:end;}
+.prac-list{}
+.prac-item{border-top:1px solid var(--border);transition:background .3s;cursor:default;}
+.prac-item:last-child{border-bottom:1px solid var(--border);}
+.prac-top{padding:32px 0;display:grid;grid-template-columns:72px 1fr auto auto;align-items:center;gap:24px;transition:padding .3s;}
+.prac-item:hover .prac-top{padding:32px 24px;}
+.prac-n{font-family:var(--fd);font-size:13px;font-style:italic;color:var(--gold-l);}
+.prac-name{font-family:var(--fd);font-size:clamp(22px,2.5vw,30px);font-weight:500;color:var(--navy);transition:color .3s;}
+.prac-item:hover .prac-name{color:var(--gold);}
+.prac-tags{display:flex;gap:8px;}
+.prac-tag{font-family:var(--fm);font-size:9px;letter-spacing:1px;text-transform:uppercase;color:var(--gray);border:1px solid var(--border);padding:5px 12px;}
+.prac-arr{font-size:18px;color:var(--gray-l);transition:transform .3s,color .3s;}
+.prac-item:hover .prac-arr{transform:translateX(6px);color:var(--gold);}
+.prac-body{max-height:0;overflow:hidden;transition:max-height .4s ease;}
+.prac-item.open .prac-body{max-height:200px;}
+.prac-body-inner{padding:0 0 36px 72px;display:grid;grid-template-columns:1fr 1fr;gap:48px;}
+.pb-l{font-family:var(--fm);font-size:9px;letter-spacing:3px;text-transform:uppercase;color:var(--gold);margin-bottom:10px;}
+.pb-t{font-size:13px;line-height:1.8;color:var(--gray-d);}
+
+/* ABOUT — full width asymmetric */
+.about{background:var(--navy);padding:0;display:grid;grid-template-columns:45% 55%;}
+.about-img{position:relative;min-height:640px;overflow:hidden;}
+.about-img img{width:100%;height:100%;object-fit:cover;object-position:center top;filter:grayscale(20%) contrast(1.1);mix-blend-mode:luminosity;opacity:.7;}
+.about-img::before{content:'';position:absolute;inset:0;background:linear-gradient(to right,transparent 40%,var(--navy) 100%);z-index:1;}
+.about-img-year{position:absolute;bottom:48px;left:48px;z-index:2;}
+.aiy-num{font-family:var(--fd);font-size:80px;font-weight:700;color:rgba(255,255,255,.08);line-height:1;letter-spacing:-4px;}
+.aiy-label{font-family:var(--fm);font-size:9px;letter-spacing:3px;text-transform:uppercase;color:rgba(255,255,255,.2);}
+.about-text{padding:80px 72px 80px 48px;display:flex;flex-direction:column;justify-content:center;}
+.about-tag-w{font-family:var(--fm);font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--gold-l);margin-bottom:24px;display:flex;align-items:center;gap:12px;}
+.about-tag-w::before{content:'';width:24px;height:1px;background:var(--gold-l);}
+.about-name{font-family:var(--fd);font-size:clamp(40px,4vw,56px);font-weight:400;color:var(--white);line-height:1.05;margin-bottom:8px;}
+.about-name em{font-style:italic;color:var(--gold-l);}
+.about-role{font-family:var(--fm);font-size:10px;letter-spacing:3px;text-transform:uppercase;color:rgba(255,255,255,.3);margin-bottom:40px;}
+.about-quote{font-family:var(--fd);font-size:18px;font-style:italic;line-height:1.7;color:rgba(255,255,255,.7);margin-bottom:32px;padding-left:24px;border-left:2px solid var(--gold-l);}
+.about-p{font-size:14px;line-height:1.9;color:rgba(255,255,255,.45);margin-bottom:14px;}
+.about-p strong{color:rgba(255,255,255,.75);font-weight:400;}
+.about-edu{margin-top:40px;display:flex;flex-direction:column;gap:0;border-top:1px solid rgba(255,255,255,.08);}
+.edu-item{padding:16px 0;border-bottom:1px solid rgba(255,255,255,.08);display:flex;gap:20px;align-items:flex-start;}
+.edu-dot{width:6px;height:6px;background:var(--gold-l);border-radius:50%;flex-shrink:0;margin-top:6px;}
+.edu-text{font-size:13px;color:rgba(255,255,255,.4);line-height:1.5;}
+.edu-text strong{color:rgba(255,255,255,.65);font-weight:400;}
+
+/* CASES — editorial magazine */
+.cases{padding:120px 64px;background:var(--cream);}
+.cases-head{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:72px;}
+.cases-more{font-family:var(--fb);font-size:12px;letter-spacing:2px;text-transform:uppercase;color:var(--navy);text-decoration:none;border-bottom:1px solid var(--navy);padding-bottom:2px;transition:all .3s;}
+.cases-more:hover{color:var(--gold);border-color:var(--gold);}
+.cases-grid{display:grid;grid-template-columns:1fr 1fr;gap:2px;}
+.case-card{background:var(--white);padding:48px;transition:background .3s;position:relative;overflow:hidden;}
+.case-card:hover{background:#FEFCF8;}
+.case-card:first-child{grid-column:span 2;display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center;}
+.case-num{font-family:var(--fd);font-size:11px;font-style:italic;color:var(--gold-l);margin-bottom:20px;}
+.case-cat{font-family:var(--fm);font-size:9px;letter-spacing:3px;text-transform:uppercase;color:var(--gold);margin-bottom:16px;}
+.case-title{font-family:var(--fd);font-size:clamp(20px,2vw,26px);font-weight:500;color:var(--navy);line-height:1.3;margin-bottom:16px;}
+.case-desc{font-size:13px;line-height:1.8;color:var(--gray-d);}
+.case-result{margin-top:24px;padding:16px 20px;background:var(--cream);border-left:3px solid var(--gold);display:inline-block;}
+.case-result-label{font-family:var(--fm);font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--gold);margin-bottom:4px;}
+.case-result-text{font-family:var(--fd);font-size:15px;font-weight:500;color:var(--navy);}
+.case-img{overflow:hidden;}
+.case-img img{width:100%;height:320px;object-fit:cover;filter:grayscale(20%);transition:transform .5s;}
+.case-card:hover .case-img img{transform:scale(1.04);}
+
+/* PROCESS — horizontal steps */
+.process{padding:120px 64px;background:var(--white);border-top:1px solid var(--border);border-bottom:1px solid var(--border);}
+.process-head{margin-bottom:72px;}
+.process-steps{display:grid;grid-template-columns:repeat(5,1fr);gap:0;position:relative;}
+.process-steps::before{content:'';position:absolute;top:20px;left:0;right:0;height:1px;background:var(--border);z-index:0;}
+.step{padding-top:56px;padding-right:32px;position:relative;}
+.step-num{position:absolute;top:0;left:0;width:40px;height:40px;background:var(--white);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-family:var(--fm);font-size:10px;color:var(--gold);letter-spacing:1px;z-index:1;transition:all .3s;}
+.step:hover .step-num{background:var(--navy);color:var(--white);border-color:var(--navy);}
+.step-name{font-family:var(--fd);font-size:16px;font-weight:500;color:var(--navy);margin-bottom:12px;}
+.step-text{font-size:13px;line-height:1.7;color:var(--gray);}
+
+/* REVIEWS — large quote style */
+.reviews{padding:120px 64px;background:var(--cream);}
+.rev-layout{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:start;}
+.rev-featured{position:sticky;top:100px;}
+.rev-big-quote{font-family:var(--fd);font-size:72px;color:var(--gold-l);line-height:.8;margin-bottom:20px;opacity:.4;}
+.rev-big-text{font-family:var(--fd);font-size:clamp(20px,2.2vw,26px);font-style:italic;line-height:1.5;color:var(--navy);margin-bottom:32px;}
+.rev-author{display:flex;align-items:center;gap:16px;border-top:1px solid var(--border);padding-top:24px;}
+.rev-ava{width:48px;height:48px;background:var(--navy);border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:var(--fd);font-size:16px;color:var(--white);}
+.rev-name{font-family:var(--fd);font-size:16px;font-weight:500;color:var(--navy);}
+.rev-case{font-family:var(--fm);font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--gold);}
+.rev-stars{display:flex;gap:3px;margin-bottom:12px;}
+.star{color:var(--gold);font-size:12px;}
+.rev-list{display:flex;flex-direction:column;gap:24px;}
+.rev-small{padding:28px;background:var(--white);border:1px solid var(--border);transition:border-color .3s,transform .3s;}
+.rev-small:hover{border-color:var(--gold-l);transform:translateX(4px);}
+.rs-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:12px;}
+.rs-name{font-family:var(--fd);font-size:15px;font-weight:500;color:var(--navy);}
+.rs-case{font-family:var(--fm);font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--gold);}
+.rs-text{font-size:13px;line-height:1.7;color:var(--gray-d);font-style:italic;}
+
+/* CONTACT */
+.contact{padding:0;display:grid;grid-template-columns:1fr 1fr;}
+.contact-left{background:var(--navy);padding:80px 72px;display:flex;flex-direction:column;justify-content:space-between;}
+.contact-top{}
+.ct-tag{font-family:var(--fm);font-size:10px;letter-spacing:3px;text-transform:uppercase;color:rgba(255,255,255,.3);margin-bottom:24px;}
+.ct-title{font-family:var(--fd);font-size:clamp(40px,4vw,56px);font-weight:400;color:var(--white);line-height:1.1;margin-bottom:32px;}
+.ct-title em{font-style:italic;color:var(--gold-l);}
+.ct-desc{font-size:14px;line-height:1.9;color:rgba(255,255,255,.4);max-width:400px;}
+.ct-items{display:flex;flex-direction:column;gap:0;border-top:1px solid rgba(255,255,255,.08);}
+.ct-item{padding:20px 0;border-bottom:1px solid rgba(255,255,255,.08);display:flex;gap:16px;}
+.ct-icon{font-size:16px;flex-shrink:0;margin-top:2px;}
+.ct-label{font-family:var(--fm);font-size:9px;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,.25);margin-bottom:4px;}
+.ct-val{font-family:var(--fd);font-size:16px;color:rgba(255,255,255,.75);}
+.contact-right{background:var(--cream);padding:80px 72px;display:flex;flex-direction:column;justify-content:center;}
+.cr-title{font-family:var(--fd);font-size:28px;font-weight:400;color:var(--navy);margin-bottom:8px;}
+.cr-sub{font-family:var(--fm);font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--gold);margin-bottom:40px;}
+.fg{margin-bottom:20px;}
+.fg label{display:block;font-family:var(--fm);font-size:9px;letter-spacing:3px;text-transform:uppercase;color:var(--gray);margin-bottom:10px;}
+.fg input,.fg select,.fg textarea{width:100%;background:var(--white);border:1px solid var(--border);color:var(--navy);padding:14px 18px;font-family:var(--fb);font-size:14px;font-weight:300;outline:none;transition:border-color .3s;appearance:none;resize:none;}
+.fg input:focus,.fg select:focus,.fg textarea:focus{border-color:var(--gold);}
+.fg-row{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+.ct-btn{width:100%;background:var(--navy);color:var(--white);border:none;padding:18px;font-family:var(--fb);font-size:12px;font-weight:500;letter-spacing:3px;text-transform:uppercase;cursor:none;transition:background .3s;margin-top:8px;}
+.ct-btn:hover{background:var(--navy2);}
+.ct-ok{display:none;text-align:center;padding:48px 0;}
+.ct-ok-icon{font-family:var(--fd);font-size:48px;color:var(--gold);margin-bottom:16px;}
+.ct-ok p{font-family:var(--fd);font-size:22px;color:var(--navy);margin-bottom:8px;}
+.ct-ok span{font-family:var(--fm);font-size:10px;letter-spacing:2px;color:var(--gray);}
+
+footer{background:var(--white);border-top:1px solid var(--border);padding:28px 64px;display:flex;justify-content:space-between;align-items:center;}
+.fl{font-family:var(--fd);font-size:16px;font-weight:700;color:var(--navy);}
+.fl span{color:var(--gold);}
+.fc{font-family:var(--fm);font-size:10px;color:var(--gray);letter-spacing:1px;}
+.fsoc{display:flex;gap:24px;}
+.fsoc a{font-family:var(--fm);font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--gray);text-decoration:none;transition:color .3s;}
+.fsoc a:hover{color:var(--navy);}
+
+@keyframes fd{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+.rv{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s;}
+.rv.vi{opacity:1;transform:translateY(0);}
+.rv.d1{transition-delay:.1s}.rv.d2{transition-delay:.2s}.rv.d3{transition-delay:.3s}.rv.d4{transition-delay:.4s}
+</style>
+</head>
+<body>
+
+<div id="c"></div><div id="cr"></div>
+
+<nav id="nv">
+  <a href="#" class="nl">Соколов <span>&</span> Партнёры</a>
+  <ul class="nlinks">
+    <li><a href="#practice">Практика</a></li>
+    <li><a href="#about">Об адвокате</a></li>
+    <li><a href="#cases">Дела</a></li>
+    <li><a href="#reviews">Отзывы</a></li>
+  </ul>
+  <a href="#contact" class="ncta">Консультация</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="hero">
+  <div class="hero-left">
+    <div class="hero-top">
+      <div class="hero-tag">Адвокатский кабинет — Москва</div>
+      <h1 class="hero-h">
+        Защита<br>
+        ваших <em>прав</em><br>
+        и интересов
+      </h1>
+      <p class="hero-desc">Андрей Соколов — адвокат с 15-летней практикой. Сложные дела, конфиденциальность, результат. Специализация — гражданское, корпоративное и уголовное право.</p>
+      <div class="hero-btns">
+        <a href="#contact" class="btn-dark">Получить консультацию</a>
+        <a href="#cases" class="btn-ghost">Наши дела</a>
+      </div>
+    </div>
+    <div class="hero-bottom">
+      <div class="hero-metrics">
+        <div class="hm-item">
+          <div class="hm-num">15+</div>
+          <div class="hm-label">Лет практики</div>
+        </div>
+        <div class="hm-item">
+          <div class="hm-num">500+</div>
+          <div class="hm-label">Выигранных дел</div>
+        </div>
+        <div class="hm-item">
+          <div class="hm-num">92%</div>
+          <div class="hm-label">Успешных решений</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-right">
+    <img src="https://images.unsplash.com/photo-1589829545856-d10d557cf95f?w=900&q=85" alt="Андрей Соколов — адвокат">
+    <div class="hero-right-overlay"></div>
+    <div class="hero-right-badge">
+      <div class="badge-title">Адвокат Московской<br>городской коллегии</div>
+      <div class="badge-sub">Реестр № 77/12847</div>
+    </div>
+  </div>
+</section>
+
+<!-- PRACTICE AREAS -->
+<section class="practice" id="practice">
+  <div class="prac-head rv">
+    <div>
+      <div class="sec-tag">Сферы практики</div>
+      <div class="sec-h">Чем я<br>занимаюсь</div>
+    </div>
+    <div class="prac-note">Работаю только с теми делами, в которых уверен в результате. Если дело не входит в мою специализацию — скажу об этом честно и направлю к коллеге.</div>
+  </div>
+  <div class="prac-list">
+    <div class="prac-item rv" onclick="toggleP(this)">
+      <div class="prac-top">
+        <div class="prac-n">01.</div>
+        <div class="prac-name">Гражданское право</div>
+        <div class="prac-tags"><span class="prac-tag">Споры</span><span class="prac-tag">Договоры</span><span class="prac-tag">Взыскание</span></div>
+        <div class="prac-arr">→</div>
+      </div>
+      <div class="prac-body"><div class="prac-body-inner">
+        <div><div class="pb-l">О практике</div><div class="pb-t">Защита интересов в имущественных и неимущественных спорах, взыскание долгов и компенсаций, оспаривание сделок, наследственные дела.</div></div>
+        <div><div class="pb-l">Типичные дела</div><div class="pb-t">Споры с застройщиками, банками и страховыми. Взыскание неустойки и убытков. Раздел имущества при разводе.</div></div>
+      </div></div>
+    </div>
+    <div class="prac-item rv d1" onclick="toggleP(this)">
+      <div class="prac-top">
+        <div class="prac-n">02.</div>
+        <div class="prac-name">Корпоративное право</div>
+        <div class="prac-tags"><span class="prac-tag">Бизнес</span><span class="prac-tag">M&A</span><span class="prac-tag">Партнёры</span></div>
+        <div class="prac-arr">→</div>
+      </div>
+      <div class="prac-body"><div class="prac-body-inner">
+        <div><div class="pb-l">О практике</div><div class="pb-t">Сопровождение сделок купли-продажи бизнеса, корпоративные споры между участниками, защита миноритариев, due diligence.</div></div>
+        <div><div class="pb-l">Типичные дела</div><div class="pb-t">Выход участника из ООО. Оспаривание решений общего собрания. Конфликты между партнёрами по бизнесу.</div></div>
+      </div></div>
+    </div>
+    <div class="prac-item rv d2" onclick="toggleP(this)">
+      <div class="prac-top">
+        <div class="prac-n">03.</div>
+        <div class="prac-name">Уголовное право</div>
+        <div class="prac-tags"><span class="prac-tag">Защита</span><span class="prac-tag">Следствие</span><span class="prac-tag">Суд</span></div>
+        <div class="prac-arr">→</div>
+      </div>
+      <div class="prac-body"><div class="prac-body-inner">
+        <div><div class="pb-l">О практике</div><div class="pb-t">Защита на всех стадиях уголовного процесса: проверка, следствие, суд, апелляция. Экономические преступления, мошенничество, превышение полномочий.</div></div>
+        <div><div class="pb-l">Типичные дела</div><div class="pb-t">Ст. 159 УК (мошенничество). Ст. 160 УК (присвоение). Налоговые преступления. Дела в отношении руководителей бизнеса.</div></div>
+      </div></div>
+    </div>
+    <div class="prac-item rv d3" onclick="toggleP(this)">
+      <div class="prac-top">
+        <div class="prac-n">04.</div>
+        <div class="prac-name">Недвижимость</div>
+        <div class="prac-tags"><span class="prac-tag">Сделки</span><span class="prac-tag">Споры</span><span class="prac-tag">Регистрация</span></div>
+        <div class="prac-arr">→</div>
+      </div>
+      <div class="prac-body"><div class="prac-body-inner">
+        <div><div class="pb-l">О практике</div><div class="pb-t">Сопровождение сделок с недвижимостью, оспаривание кадастровой стоимости, споры с Росреестром, признание права собственности.</div></div>
+        <div><div class="pb-l">Типичные дела</div><div class="pb-t">Споры о праве собственности. Признание сделок недействительными. Ошибки при регистрации прав.</div></div>
+      </div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT dark section -->
+<section class="about" id="about">
+  <div class="about-img rv">
+    <img src="https://images.unsplash.com/photo-1556157382-97eda2d62296?w=900&q=85" alt="Андрей Соколов">
+  </div>
+  <div class="about-text rv d1">
+    <div class="about-tag-w">Об адвокате</div>
+    <div class="about-name">Андрей<br><em>Соколов</em></div>
+    <div class="about-role">// Адвокат · Партнёр · 15 лет практики</div>
+    <p class="about-quote">"Задача адвоката — не просто выиграть дело. Задача — найти решение, которое работает долгосрочно."</p>
+    <p class="about-p">Работаю в Москве с 2009 года. Начинал помощником в крупной юридической фирме, с 2015 года — самостоятельная практика. <strong>Специализация сложилась сама</strong> — из дел, которые другие отказывались брать.</p>
+    <p class="about-p">Веду дела лично. Не передаю клиентов стажёрам, не исчезаю после оплаты.</p>
+    <div class="about-edu">
+      <div class="edu-item"><div class="edu-dot"></div><div class="edu-text"><strong>МГУ им. Ломоносова</strong> — Юридический факультет, 2008</div></div>
+      <div class="edu-item"><div class="edu-dot"></div><div class="edu-text"><strong>Адвокатская палата Москвы</strong> — член с 2009 г., реестр № 77/12847</div></div>
+      <div class="edu-item"><div class="edu-dot"></div><div class="edu-text"><strong>МГИМО</strong> — международное частное право, повышение квалификации 2018</div></div>
+      <div class="edu-item"><div class="edu-dot"></div><div class="edu-text"><strong>Арбитражная ассоциация</strong> — сертифицированный арбитр с 2020</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CASES -->
+<section class="cases" id="cases">
+  <div class="cases-head rv">
+    <div>
+      <div class="sec-tag">Практика</div>
+      <div class="sec-h">Избранные дела</div>
+    </div>
+    <a href="#contact" class="cases-more">Обсудить ваше дело →</a>
+  </div>
+  <div class="cases-grid">
+    <div class="case-card rv">
+      <div>
+        <div class="case-num">Дело № 01</div>
+        <div class="case-cat">Корпоративное право</div>
+        <div class="case-title">Защита миноритарного участника при принудительном выкупе доли</div>
+        <p class="case-desc">Клиент — владелец 22% доли в производственном ООО. Мажоритарии инициировали процедуру исключения через суд. Оспорили решение, добились справедливой оценки доли через независимый суд.</p>
+        <div class="case-result">
+          <div class="case-result-label">Результат</div>
+          <div class="case-result-text">Выплата компенсации 28 млн ₽ вместо предложенных 4 млн</div>
+        </div>
+      </div>
+      <div class="case-img">
+        <img src="https://images.unsplash.com/photo-1450101499163-c8848c66ca85?w=800&q=80" alt="Корпоративное дело">
+      </div>
+    </div>
+    <div class="case-card rv d1">
+      <div class="case-num">Дело № 02</div>
+      <div class="case-cat">Уголовное право</div>
+      <div class="case-title">Прекращение уголовного дела по ст. 159 УК</div>
+      <p class="case-desc">Руководитель строительной компании обвинялся в мошенничестве при исполнении госконтракта. В ходе следствия доказали отсутствие умысла и добились прекращения дела.</p>
+      <div class="case-result">
+        <div class="case-result-label">Результат</div>
+        <div class="case-result-text">Дело прекращено, обвинение снято</div>
+      </div>
+    </div>
+    <div class="case-card rv d2">
+      <div class="case-num">Дело № 03</div>
+      <div class="case-cat">Недвижимость</div>
+      <div class="case-title">Снижение кадастровой стоимости торгового центра</div>
+      <p class="case-desc">Кадастровая стоимость объекта была завышена в 3.2 раза относительно рыночной. Через комиссию и арбитражный суд добились пересчёта стоимости с момента последней оценки.</p>
+      <div class="case-result">
+        <div class="case-result-label">Результат</div>
+        <div class="case-result-text">Экономия на налоге 4.2 млн ₽/год</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="process" id="process">
+  <div class="process-head rv">
+    <div class="sec-tag">Как мы работаем</div>
+    <div class="sec-h">Порядок работы</div>
+  </div>
+  <div class="process-steps">
+    <div class="step rv"><div class="step-num">01</div><div class="step-name">Первичная консультация</div><div class="step-text">Оцениваем ситуацию, определяем перспективы, честно говорим о рисках. Бесплатно для первого обращения.</div></div>
+    <div class="step rv d1"><div class="step-num">02</div><div class="step-name">Анализ документов</div><div class="step-text">Изучаем все материалы дела, выявляем слабые стороны позиции оппонента и точки для атаки.</div></div>
+    <div class="step rv d2"><div class="step-num">03</div><div class="step-name">Стратегия</div><div class="step-text">Формируем правовую позицию, определяем оптимальный путь — переговоры, медиация или суд.</div></div>
+    <div class="step rv d3"><div class="step-num">04</div><div class="step-name">Ведение дела</div><div class="step-text">Полное представительство интересов. Вы получаете отчёт по каждому значимому событию.</div></div>
+    <div class="step rv d4"><div class="step-num">05</div><div class="step-name">Результат</div><div class="step-text">Исполнение судебного акта или достижение договорённостей. Сопровождение до получения реального результата.</div></div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section class="reviews" id="reviews">
+  <div class="rv" style="margin-bottom:64px">
+    <div class="sec-tag">Отзывы</div>
+    <div class="sec-h">Клиенты <em>о работе</em></div>
+  </div>
+  <div class="rev-layout">
+    <div class="rev-featured rv">
+      <div class="rev-big-quote">"</div>
+      <p class="rev-big-text">Андрей взялся за дело, от которого отказались трое других адвокатов. Через восемь месяцев мы выиграли в апелляции. Профессионализм и спокойствие в самые трудные моменты — это бесценно.</p>
+      <div class="rev-stars"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span></div>
+      <div class="rev-author">
+        <div class="rev-ava">МК</div>
+        <div><div class="rev-name">Михаил К.</div><div class="rev-case">Корпоративный спор · Москва</div></div>
+      </div>
+    </div>
+    <div class="rev-list">
+      <div class="rev-small rv d1">
+        <div class="rs-top"><div><div class="rs-name">Елена Д.</div><div class="rs-case">Гражданское дело</div></div><div class="rev-stars"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span></div></div>
+        <p class="rs-text">"Спор с застройщиком длился полтора года. Андрей провёл его от начала до исполнения решения — получили всё, что требовали, плюс неустойку."</p>
+      </div>
+      <div class="rev-small rv d2">
+        <div class="rs-top"><div><div class="rs-name">Игорь В.</div><div class="rs-case">Уголовное дело</div></div><div class="rev-stars"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span></div></div>
+        <p class="rs-text">"Когда за тебя берётся Соколов — ты можешь спать спокойно. Чёткость, контроль каждого шага, никаких пустых обещаний."</p>
+      </div>
+      <div class="rev-small rv d3">
+        <div class="rs-top"><div><div class="rs-name">ООО «Регион-Строй»</div><div class="rs-case">Корпоративное право</div></div><div class="rev-stars"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span></div></div>
+        <p class="rs-text">"Сопровождает наш бизнес 4 года. Надёжно, конфиденциально, всегда на связи когда нужно."</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="contact-left rv">
+    <div class="contact-top">
+      <div class="ct-tag">// Связаться с адвокатом</div>
+      <div class="ct-title">Первичная<br>консультация<br><em>бесплатно</em></div>
+      <p class="ct-desc">Расскажите о вашей ситуации — оценю перспективы и предложу оптимальный путь решения. Полная конфиденциальность гарантирована адвокатской тайной.</p>
+    </div>
+    <div class="ct-items">
+      <div class="ct-item"><div class="ct-icon">📍</div><div><div class="ct-label">Адрес</div><div class="ct-val">Москва, Пресненская набережная, 8</div></div></div>
+      <div class="ct-item"><div class="ct-icon">📞</div><div><div class="ct-label">Телефон</div><div class="ct-val">+7 (495) 123-45-67</div></div></div>
+      <div class="ct-item"><div class="ct-icon">🕐</div><div><div class="ct-label">Часы работы</div><div class="ct-val">Пн–Пт: 9:00 – 19:00</div></div></div>
+    </div>
+  </div>
+  <div class="contact-right rv d1">
+    <div class="cr-title">Задать вопрос</div>
+    <div class="cr-sub">// Ответ в течение 2 часов</div>
+    <div id="ctForm">
+      <div class="fg-row">
+        <div class="fg"><label>Имя</label><input type="text" placeholder="Александр Петров"></div>
+        <div class="fg"><label>Телефон</label><input type="tel" placeholder="+7 (___) ___-__-__"></div>
+      </div>
+      <div class="fg">
+        <label>Сфера права</label>
+        <select>
+          <option value="">Выберите сферу</option>
+          <option>Гражданское право</option>
+          <option>Корпоративное право</option>
+          <option>Уголовное право</option>
+          <option>Недвижимость</option>
+          <option>Другое</option>
+        </select>
+      </div>
+      <div class="fg"><label>Кратко о ситуации</label><textarea rows="3" placeholder="Опишите вашу ситуацию в нескольких словах..."></textarea></div>
+      <button class="ct-btn" onclick="ctSubmit()">Отправить запрос</button>
+    </div>
+    <div class="ct-ok" id="ctOk">
+      <div class="ct-ok-icon">✓</div>
+      <p>Запрос получен</p>
+      <span>Андрей свяжется с вами в течение 2 часов</span>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="fl">Соколов <span>&</span> Партнёры</div>
+  <div class="fc">© 2024 Адвокат Соколов А.В. Адвокатская тайна. Все права защищены.</div>
+  <div class="fsoc"><a href="#">Telegram</a><a href="#">LinkedIn</a><a href="#">Правовед</a></div>
+</footer>
+
+<script>
+const c=document.getElementById('c'),cr=document.getElementById('cr');
+let mx=0,my=0,tx=0,ty=0;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;c.style.left=mx+'px';c.style.top=my+'px';});
+(function a(){tx+=(mx-tx)*.13;ty+=(my-ty)*.13;cr.style.left=tx+'px';cr.style.top=ty+'px';requestAnimationFrame(a);})();
+document.querySelectorAll('a,button,.prac-item').forEach(el=>{
+  el.addEventListener('mouseenter',()=>{cr.style.width='44px';cr.style.height='44px';cr.style.opacity='.2';});
+  el.addEventListener('mouseleave',()=>{cr.style.width='30px';cr.style.height='30px';cr.style.opacity='.3';});
+});
+window.addEventListener('scroll',()=>document.getElementById('nv').classList.toggle('sc',scrollY>10));
+const obs=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting)x.target.classList.add('vi');}),{threshold:.1});
+document.querySelectorAll('.rv').forEach(el=>obs.observe(el));
+function toggleP(el){const o=el.classList.contains('open');document.querySelectorAll('.prac-item').forEach(i=>i.classList.remove('open'));if(!o)el.classList.add('open');}
+function ctSubmit(){document.getElementById('ctForm').style.display='none';document.getElementById('ctOk').style.display='block';}
+</script>
+</body>
+</html>
